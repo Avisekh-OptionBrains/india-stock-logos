@@ -1,0 +1,60 @@
+{
+  "name": "india-stock-logos",
+  "version": "0.2.0",
+  "description": "Resolve NSE/BSE tickers to stock logo URLs, with India index and equity alias maps",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18.20"
+  },
+  "files": [
+    "dist",
+    "logos",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./logos-dir": {
+      "types": "./dist/logos-dir.d.ts",
+      "import": "./dist/logos-dir.js",
+      "default": "./dist/logos-dir.js"
+    },
+    "./logos/*": "./logos/*",
+    "./data/equity-aliases.json": "./dist/data/equity-aliases.json",
+    "./data/index-aliases.json": "./dist/data/index-aliases.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "nse",
+    "bse",
+    "india",
+    "stocks",
+    "logos",
+    "ticker",
+    "symbols"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Avisekh-OptionBrains/india-stock-logos.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.0"
+  }
+}
