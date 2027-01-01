@@ -13,13 +13,15 @@ npm install india-stock-logos
 ## Quick start
 
 ```ts
-import { stockLogoUrl, stockLogoSymbol, stockLogoUrlFromCdn } from 'india-stock-logos'
+import { stockLogoUrl, stockLogoSymbol } from 'india-stock-logos'
 
 stockLogoUrl('RELIANCE') // "/stock-logos/RELIANCE.svg"
-stockLogoSymbol('NIFTY 23250 CE') // "NIFTY" — strip strike/CE-PE first
 stockLogoSymbol('SBI') // "SBIN"
-stockLogoUrlFromCdn('RELIANCE') // "https://blueprintdesk.in/stock-logos/RELIANCE.svg"
+stockLogoSymbol('NIFTY 23250 CE') // "NIFTY" — strip contract noise first
 ```
+
+URLs are site-relative and point at your own copy of the SVGs. No external host is
+involved, so nothing here sends traffic to a third party.
 
 ## Serving the bundled SVGs
 
@@ -51,7 +53,11 @@ logoFilePath('SBI') // absolute path to SBIN.svg, or null
 
 Individual files are also importable by bundlers: `india-stock-logos/logos/RELIANCE.svg`.
 
-## Custom CDN or path
+## Absolute URLs and custom paths
+
+Site-relative URLs are the default and need no setup. Supply `baseUrl` only where a
+relative URL cannot work — native mobile apps, or SVGs served from a separate CDN
+host. Use `pathPrefix` when the files do not sit at `/stock-logos`.
 
 ```ts
 import { createStockLogoResolver } from 'india-stock-logos'
@@ -61,7 +67,7 @@ const logos = createStockLogoResolver({
   pathPrefix: '/assets/logos',
 })
 
-logos.stockLogoUrl('TCS')
+logos.stockLogoUrl('TCS') // "https://my-cdn.example.com/assets/logos/TCS.svg"
 ```
 
 ## Alias maps

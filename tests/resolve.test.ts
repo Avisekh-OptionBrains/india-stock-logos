@@ -7,7 +7,6 @@ import {
   stockLogoFallbackInitials,
   stockLogoSymbol,
   stockLogoUrl,
-  stockLogoUrlFromCdn,
 } from '../src/index.js'
 
 test('relative stockLogoUrl', () => {
@@ -47,9 +46,8 @@ test('custom baseUrl resolver', () => {
   assert.equal(r.stockLogoUrl('TCS'), 'https://cdn.example.com/stock-logos/TCS.svg')
 })
 
-test('cdn helper', () => {
-  assert.equal(
-    stockLogoUrlFromCdn('SBIN'),
-    'https://blueprintdesk.in/stock-logos/SBIN.svg',
-  )
+test('no host is baked in — absolute URLs need an explicit baseUrl', () => {
+  assert.equal(stockLogoUrl('SBIN'), '/stock-logos/SBIN.svg')
+  const r = createStockLogoResolver({ baseUrl: 'https://cdn.example.com' })
+  assert.equal(r.stockLogoUrl('SBIN'), 'https://cdn.example.com/stock-logos/SBIN.svg')
 })
